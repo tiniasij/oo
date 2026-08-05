@@ -1,0 +1,78 @@
+import random
+import tkinter as tk
+
+root = tk.Tk()
+root.title('Rock, Paper, Scissors game')
+root.geometry('400x400')
+root.configure(bg = '#cce398')
+
+
+
+choices = ["Rock", "Paper", "Scissors"]
+
+title_label = tk.Label(root , text='Choose your move: ', font=('Playfair Display', 20, 'bold'), bg = '#cce398')
+title_label.pack(pady=20)
+
+computer_label = tk.Label(root, text= "Computer picked - ", font=('Playfair Display', 16), bg = '#cce398')
+computer_label.pack(pady = 10)
+
+result_label = tk.Label(root, text="Click a button to play!", font=("Playfair Display", 16, "bold"), bg = '#cce398')
+result_label.pack(pady = 15)
+
+
+
+
+
+playerchoice = input('Enter your choice (rock,paper,scissors): ').lower().strip()
+
+if playerchoice not in choices:
+    print('Invalid choice. Please choose rock, paper, or scissors.')
+
+
+
+def play(player, ):
+    computer = random.choice(choices)
+    if player == computer:
+        return 'It\'s a tie!'
+    elif (player == 'rock' and computer == 'scissors') or (player == 'paper' and computer == 'rock') or (player == 'scissors' and computer == 'paper'):
+        return 'You win!'
+    else:
+        return 'Computer wins!'
+    result = "Computer wins!"
+    computer_label.config(text= f"Computer picked:{computer}")
+    result_label.config(text=result)
+
+button_frame = tk.Frame(root, bg="#cce398")
+button_frame.pack(pady=40)
+
+rock_btn = tk.Button(
+    button_frame,
+    text="🪨 Rock",
+    font=("Bitcount Prop Single", 14),
+    width=10,
+    command=lambda: play("Rock"),
+)
+rock_btn.grid(row=0, column=0, padx=5)
+
+paper_btn = tk.Button(
+    button_frame,
+    text="📄 Paper",
+    font=("Bitcount Prop Single", 14),
+    width=10,
+    command=lambda:play("Paper"),
+)
+
+paper_btn.grid(row=0, column=1, padx=5)
+
+scissors_btn = tk.Button(
+    button_frame,
+    text="✂️ Scissors",
+    font=("Bitcount Prop Single", 14),
+    width=10,
+    command=lambda: play("Scissors"),
+
+)
+
+scissors_btn.grid(row=0, column=2, padx=5)
+
+root.mainloop()
